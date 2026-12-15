@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ed86c47a921cd087f8cf5117265b4a15eaf8b561c3ae3a6aef1ed102d796a23a",
-      "source": {
-        "revision": "9eaa90b5471d5be40ad453a048ec6a6e6fe13f4f",
-        "path": "README.md",
-        "sha256": "b2c6d585fcecd9440b4edd21c59afdf81457da90926332a4a5af62d41336a229",
-        "authors": [
-          "Peter Frankl",
-          "Jian Wang"
-        ],
-        "locator": "Section 4, displayed bound with sixty-three over seven hundred thirty-six, page 5",
-        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition."
-      },
       "reading": {
         "en": {
           "statement": "For a covering three-wise union family on $n\\ge4$ points, the minimum degree divided by $2^n$ is at most $63/736$.",
@@ -36,7 +23,44 @@
           "title": "三重并集族最小度的部分上界",
           "value": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment.",
+        "correspondence": {
+          "conclusion": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment.",
+          "correspondence": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment.",
+          "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+          "hypotheses": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment.",
+          "reviewer": "site-review-bwMc_wS-SMfi7cbuD3iBuyDy4ZpFDNGq3XX95PbR7io",
+          "scope": "Section 4, displayed bound with sixty-three over seven hundred thirty-six, page 5",
+          "source_statement": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment."
+        },
+        "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+        "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+        "evidence": {
+          "audit_sha256": "36e9416e522f7b2a14c19bc4625e3cdaa17f0acb087b2ca47851758324280dec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "111c14b91d5ffe468458c656ce343362fdb832fe97d24d075c64aea59a3d82ad"
+        },
+        "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+        "preparer": "site-publication-9eaa90b5471d5be40ad453a048ec6a6e6fe13f4f",
+        "reviewer": "site-review-bwMc_wS-SMfi7cbuD3iBuyDy4ZpFDNGq3XX95PbR7io",
+        "source_sha256": "b2c6d585fcecd9440b4edd21c59afdf81457da90926332a4a5af62d41336a229",
+        "target_digest": "ed86c47a921cd087f8cf5117265b4a15eaf8b561c3ae3a6aef1ed102d796a23a"
+      },
+      "source": {
+        "authors": [
+          "Peter Frankl",
+          "Jian Wang"
+        ],
+        "locator": "Section 4, displayed bound with sixty-three over seven hundred thirty-six, page 5",
+        "path": "README.md",
+        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+        "revision": "9eaa90b5471d5be40ad453a048ec6a6e6fe13f4f",
+        "sha256": "b2c6d585fcecd9440b4edd21c59afdf81457da90926332a4a5af62d41336a229"
+      },
+      "state": "ready",
+      "target_digest": "ed86c47a921cd087f8cf5117265b4a15eaf8b561c3ae3a6aef1ed102d796a23a"
     }
   }
 }
