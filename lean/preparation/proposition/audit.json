@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On four points the singleton family has normalized minimum degree one sixteenth and fits the weaker bound.",
+      "clause": "source-result",
+      "conclusion": "Clearing the positive denominator gives the inequality with constants seven hundred thirty-six and sixty-three.",
+      "definitions": "Normalized minimum degree is the least membership count divided by the size of the whole powerset.",
+      "dependencies": "Natural multiplication expresses the rational bound exactly. The paper uses Fourier identities and Theorem one dot three for the proof.",
+      "hypotheses": "The three-wise union condition allows repeat choices, and the ground set is covered as in Section four.",
+      "nonvacuity": "The four-point Brace–Daykin construction extended to a larger ambient ground set supplies examples throughout the range.",
+      "quantifiers": "Every covered ground set of size at least four and every three-wise union family on it is tested.",
+      "scope_and_credit": "Section four establishes the weaker bound and explicitly leaves the sharper conjectured coefficient one sixteenth unresolved.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "111c14b91d5ffe468458c656ce343362fdb832fe97d24d075c64aea59a3d82ad",
+  "repository": "lean4human/L4H-20261215-013600-8DC9-ThreeWisePartialBound",
+  "reviewer_operation": "site-review-bwMc_wS-SMfi7cbuD3iBuyDy4ZpFDNGq3XX95PbR7io",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete claim at Section 4, displayed bound with sixty-three over seven hundred thirty-six, page 5 against the frozen source and its definitions. Outside the Brace–Daykin case the density argument gives sixty-three over seven hundred thirty-six, which also dominates one sixteenth.",
+  "source_digest": "b2c6d585fcecd9440b4edd21c59afdf81457da90926332a4a5af62d41336a229",
+  "target_id": "proposition"
+}
