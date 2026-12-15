@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$\\frac{\\delta(\\mathcal{F})}{2^{n}}\\leq\\frac{\\alpha(1-2\\alpha)}{2(1-\\alpha)}\\leq\\frac{63}{736}.$",
+      "id": "source-result",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → ∀ F : Family n, covering F → unionDeficitAtLeast F 3 1 →\n    ∃ x : Fin n, 736 * degree F x ≤ 63 * 2 ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9eaa90b5471d5be40ad453a048ec6a6e6fe13f4f",
+  "reading": {
+    "en": {
+      "contribution": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment.",
+      "credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+      "motivation": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently.",
+      "statement": "For a covering three-wise union family on $n\\ge4$ points, the minimum degree divided by $2^n$ is at most $63/736$.",
+      "title": "A partial minimum degree bound for three-wise union families"
+    },
+    "zh": {
+      "contribution": "通过整数交叉相乘表达论文用三阶矩得到的有理数上界。",
+      "credit": "Peter Frankl 与 Jian Wang 在所引固定版本给出此结果或其应用。",
+      "motivation": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。",
+      "statement": "对于 $n\\ge4$ 点上的覆盖三重并集族，其最小度除以 $2^n$ 至多为 $63/736$。",
+      "title": "三重并集族最小度的部分上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-013600-8DC9-ThreeWisePartialBound",
+  "review_scope": {
+    "boundary_cases": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment.",
+    "correspondence": {
+      "conclusion": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment.",
+      "correspondence": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment.",
+      "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+      "hypotheses": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment.",
+      "reviewer": "site-review-bwMc_wS-SMfi7cbuD3iBuyDy4ZpFDNGq3XX95PbR7io",
+      "scope": "Section 4, displayed bound with sixty-three over seven hundred thirty-six, page 5",
+      "source_statement": "The cross-multiplied inequality preserves the rational bound. The section proves this weaker bound using the third moment."
+    },
+    "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+    "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+    "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+    "preparer": "site-publication-9eaa90b5471d5be40ad453a048ec6a6e6fe13f4f",
+    "reviewer": "site-review-bwMc_wS-SMfi7cbuD3iBuyDy4ZpFDNGq3XX95PbR7io",
+    "source_sha256": "b2c6d585fcecd9440b4edd21c59afdf81457da90926332a4a5af62d41336a229",
+    "target_digest": "ed86c47a921cd087f8cf5117265b4a15eaf8b561c3ae3a6aef1ed102d796a23a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Frankl",
+      "Jian Wang"
+    ],
+    "locator": "Section 4, displayed bound with sixty-three over seven hundred thirty-six, page 5",
+    "path": "README.md",
+    "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+    "revision": "9eaa90b5471d5be40ad453a048ec6a6e6fe13f4f",
+    "sha256": "b2c6d585fcecd9440b4edd21c59afdf81457da90926332a4a5af62d41336a229"
+  },
+  "source_digest": "b2c6d585fcecd9440b4edd21c59afdf81457da90926332a4a5af62d41336a229",
+  "sources": {
+    "README.md": {
+      "sha256": "b2c6d585fcecd9440b4edd21c59afdf81457da90926332a4a5af62d41336a229"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators\n\nabbrev Family (n : ℕ) := Finset (Finset (Fin n))\n\ndef degree {n : ℕ} (F : Family n) (x : Fin n) : ℕ :=\n  (F.filter fun A => x ∈ A).card\n\ndef covering {n : ℕ} (F : Family n) : Prop :=\n  ∀ x : Fin n, ∃ A ∈ F, x ∈ A\n\ndef unionDeficitAtLeast {n : ℕ} (F : Family n) (r d : ℕ) : Prop :=\n  ∀ A : Fin r → Finset (Fin n), (∀ i, A i ∈ F) →\n    ((Finset.univ.biUnion A).card : ℕ) + d ≤ n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → ∀ F : Family n, covering F → unionDeficitAtLeast F 3 1 →\n    ∃ x : Fin n, 736 * degree F x ≤ 63 * 2 ^ n\n",
+    "state": "preparing",
+    "target_digest": "ed86c47a921cd087f8cf5117265b4a15eaf8b561c3ae3a6aef1ed102d796a23a"
+  },
+  "target_id": "proposition"
+}
